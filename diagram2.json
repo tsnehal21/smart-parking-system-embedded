@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "author": "Snehal Thorat",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "slot1",
+      "top": -180,
+      "left": 300,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "slot2",
+      "top": -180,
+      "left": 500,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "slot3",
+      "top": -180,
+      "left": 700,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "slot4",
+      "top": -180,
+      "left": 900,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "entry",
+      "top": 180,
+      "left": 300,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "exit",
+      "top": 180,
+      "left": 900,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "entryServo",
+      "top": 250,
+      "left": 500,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "exitServo",
+      "top": 250,
+      "left": 700,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 360,
+      "left": 450,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 500,
+      "left": 600,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["uno:5V", "slot1:VCC", "red", []],
+    ["uno:GND.1", "slot1:GND", "black", []],
+    ["uno:2", "slot1:TRIG", "green", []],
+    ["uno:3", "slot1:ECHO", "blue", []],
+
+    ["uno:5V", "slot2:VCC", "red", []],
+    ["uno:GND.1", "slot2:GND", "black", []],
+    ["uno:4", "slot2:TRIG", "green", []],
+    ["uno:5", "slot2:ECHO", "blue", []],
+
+    ["uno:5V", "slot3:VCC", "red", []],
+    ["uno:GND.1", "slot3:GND", "black", []],
+    ["uno:6", "slot3:TRIG", "green", []],
+    ["uno:7", "slot3:ECHO", "blue", []],
+
+    ["uno:5V", "slot4:VCC", "red", []],
+    ["uno:GND.1", "slot4:GND", "black", []],
+    ["uno:8", "slot4:TRIG", "green", []],
+    ["uno:9", "slot4:ECHO", "blue", []],
+
+    ["uno:5V", "entry:VCC", "red", []],
+    ["uno:GND.1", "entry:GND", "black", []],
+    ["uno:10", "entry:TRIG", "green", []],
+    ["uno:11", "entry:ECHO", "blue", []],
+
+    ["uno:5V", "exit:VCC", "red", []],
+    ["uno:GND.1", "exit:GND", "black", []],
+    ["uno:A0", "exit:TRIG", "green", []],
+    ["uno:A1", "exit:ECHO", "blue", []],
+
+    ["uno:12", "entryServo:PWM", "orange", []],
+    ["uno:5V", "entryServo:V+", "red", []],
+    ["uno:GND.2", "entryServo:GND", "black", []],
+
+    ["uno:13", "exitServo:PWM", "orange", []],
+    ["uno:5V", "exitServo:V+", "red", []],
+    ["uno:GND.2", "exitServo:GND", "black", []],
+
+    ["uno:A4", "lcd:SDA", "green", []],
+    ["uno:A5", "lcd:SCL", "blue", []],
+    ["uno:5V", "lcd:VCC", "red", []],
+    ["uno:GND.1", "lcd:GND", "black", []],
+
+    ["uno:A2", "buzzer:2", "purple", []],
+    ["uno:GND.1", "buzzer:1", "black", []]
+  ]
+}

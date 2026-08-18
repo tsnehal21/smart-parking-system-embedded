@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "author": "Snehal Thorat",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us1",
+      "top": -180,
+      "left": 350,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us2",
+      "top": -180,
+      "left": 500,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us3",
+      "top": -180,
+      "left": 650,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us4",
+      "top": -180,
+      "left": 800,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "entry",
+      "top": 180,
+      "left": 350,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoEntry",
+      "top": 250,
+      "left": 550,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoExit",
+      "top": 250,
+      "left": 700,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 350,
+      "left": 350,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 500,
+      "left": 550,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r1",
+      "top": 500,
+      "left": 700,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r2",
+      "top": 500,
+      "left": 750,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r3",
+      "top": 500,
+      "left": 800,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r4",
+      "top": 500,
+      "left": 850,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g1",
+      "top": 550,
+      "left": 700,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g2",
+      "top": 550,
+      "left": 750,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g3",
+      "top": 550,
+      "left": 800,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g4",
+      "top": 550,
+      "left": 850,
+      "attrs": {
+        "color": "green"
+      }
+    }
+  ],
+  "connections": [
+    ["uno:5V", "us1:VCC", "red", []],
+    ["uno:GND.1", "us1:GND", "black", []],
+    ["uno:2", "us1:TRIG", "green", []],
+    ["uno:3", "us1:ECHO", "blue", []],
+
+    ["uno:5V", "us2:VCC", "red", []],
+    ["uno:GND.1", "us2:GND", "black", []],
+    ["uno:4", "us2:TRIG", "green", []],
+    ["uno:5", "us2:ECHO", "blue", []],
+
+    ["uno:5V", "us3:VCC", "red", []],
+    ["uno:GND.1", "us3:GND", "black", []],
+    ["uno:6", "us3:TRIG", "green", []],
+    ["uno:7", "us3:ECHO", "blue", []],
+
+    ["uno:5V", "us4:VCC", "red", []],
+    ["uno:GND.1", "us4:GND", "black", []],
+    ["uno:8", "us4:TRIG", "green", []],
+    ["uno:9", "us4:ECHO", "blue", []],
+
+    ["uno:5V", "entry:VCC", "red", []],
+    ["uno:GND.1", "entry:GND", "black", []],
+    ["uno:10", "entry:TRIG", "green", []],
+    ["uno:11", "entry:ECHO", "blue", []],
+
+    ["uno:12", "servoEntry:PWM", "orange", []],
+    ["uno:5V", "servoEntry:V+", "red", []],
+    ["uno:GND.2", "servoEntry:GND", "black", []],
+
+    ["uno:13", "servoExit:PWM", "orange", []],
+    ["uno:5V", "servoExit:V+", "red", []],
+    ["uno:GND.2", "servoExit:GND", "black", []],
+
+    ["uno:A4", "lcd:SDA", "green", []],
+    ["uno:A5", "lcd:SCL", "blue", []],
+    ["uno:5V", "lcd:VCC", "red", []],
+    ["uno:GND.1", "lcd:GND", "black", []],
+
+    ["uno:GND.1", "buzzer:1", "black", []],
+    ["uno:A0", "buzzer:2", "purple", []],
+
+    ["uno:A1", "r1:A", "red", []],
+    ["uno:GND.1", "r1:C", "black", []],
+
+    ["uno:A2", "r2:A", "red", []],
+    ["uno:GND.1", "r2:C", "black", []],
+
+    ["uno:A3", "r3:A", "red", []],
+    ["uno:GND.1", "r3:C", "black", []],
+
+    ["uno:0", "r4:A", "red", []],
+    ["uno:GND.1", "r4:C", "black", []],
+
+    ["uno:1", "g1:A", "green", []],
+    ["uno:GND.1", "g1:C", "black", []],
+
+    ["uno:A1", "g2:A", "green", []],
+    ["uno:GND.1", "g2:C", "black", []],
+
+    ["uno:A2", "g3:A", "green", []],
+    ["uno:GND.1", "g3:C", "black", []],
+
+    ["uno:A3", "g4:A", "green", []],
+    ["uno:GND.1", "g4:C", "black", []]
+  ]
+}
